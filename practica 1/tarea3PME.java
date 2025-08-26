@@ -1,0 +1,30 @@
+import java.util.Scanner;
+
+public class tarea3PME {
+
+    public static double promedio(double[] datos){
+        double suma=0;
+        for(double d: datos) suma+=d;
+        return suma/datos.length;
+    }
+
+    public static double desviacion(double[] datos){
+        double prom=promedio(datos);
+        double suma=0;
+        for(double d: datos) suma+=(d-prom)*(d-prom);
+        return Math.sqrt(suma/(datos.length-1));
+    }
+
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        double[] numeros=new double[10];
+
+        System.out.println("Ingrese 10 nros:");
+        for(int i=0;i<10;i++) numeros[i]=sc.nextDouble();
+
+        System.out.println("El promedio es " + promedio(numeros));
+        System.out.println("La desviacion estandar es " + desviacion(numeros));
+
+        sc.close();
+    }
+}
